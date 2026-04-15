@@ -1,0 +1,18 @@
+[Unit]
+Description=RTK RTCM Injector for PX4
+After=network-online.target voxl-mavlink-server.service
+Wants=network-online.target
+# Ensures voxl-mavlink-server is running before injector starts
+# (injector will still retry internally if MAVLink isn't ready)
+
+[Service]
+Type=simple
+User=root
+ExecStart=/usr/bin/python3 /home/root/rtcm_injector.py
+Restart=always
+RestartSec=5
+StandardOutput=journal
+StandardError=journal
+
+[Install]
+WantedBy=multi-user.target

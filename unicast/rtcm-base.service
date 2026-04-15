@@ -1,0 +1,16 @@
+[Unit]
+Description=RTK RTCM Base Station Broadcaster
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=pi
+ExecStart=/usr/bin/python3 /home/pi/rtcm_broadcaster.py
+Restart=always
+RestartSec=5
+StandardOutput=journal
+StandardError=journal
+
+[Install]
+WantedBy=multi-user.target
